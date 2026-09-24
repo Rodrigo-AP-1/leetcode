@@ -25,12 +25,12 @@ leetcode/
 | Tópico | Resolvidos |
 | --- | --- |
 | Array | 4 |
-| Linked List | 2 |
+| Linked List | 3 |
 | Math | 1 |
 | String | 6 |
 | Tree | 1 |
 
-**Total:** 14 problemas
+**Total:** 15 problemas
 
 ---
 
@@ -52,6 +52,7 @@ leetcode/
 | 2236 | [Root Equals Sum of Children](https://leetcode.com/problems/root-equals-sum-of-children/) | Tree | C |
 | 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Linked List | C |
 | 876 | [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/) | Linked List | C |
+| 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Linked List | C |
 
 ---
 
