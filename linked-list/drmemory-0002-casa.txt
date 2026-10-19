@@ -1,0 +1,38 @@
+Dr. Memory 2.6.20434
+Arquivo: linked-list/0002-add-two-numbers-casa.c
+Testes locais: 10/10
+
+ERRORS FOUND:
+     52 unique,   234 total unaddressable access(es)
+      0 unique,     0 total uninitialized access(es)
+      0 unique,     0 total invalid heap argument(s)
+      0 unique,     0 total GDI usage error(s)
+      0 unique,     0 total handle leak(s)
+      0 unique,     0 total warning(s)
+      0 unique,     0 total,      0 byte(s) of leak(s)
+      0 unique,     0 total,      0 byte(s) of possible leak(s)
+ERRORS IGNORED:
+      4 unique,     4 total,   4264 byte(s) of still-reachable allocation(s)
+
+A lista nao vaza: 0 bytes de leak e 0 possible leak.
+Cada malloc da resposta foi liberado por LiberarLista.
+O no falso foi liberado por free(cabeca).
+Os 4264 bytes still-reachable sao da biblioteca do C, nao da lista.
+
+Os 52 unaddressable access estao em ___chkstk_ms, rotina do MinGW que sonda a pilha.
+Nenhuma pilha passa por addTwoNumbers.
+
+Error #1: UNADDRESSABLE ACCESS beyond top of stack
+# 0 ___chkstk_ms
+# 1 _pei386_runtime_relocator
+# 2 __tmainCRTStartup
+# 3 .l_start
+# 4 ntdll.dll!RtlUserThreadStart
+
+Error #2: UNADDRESSABLE ACCESS beyond top of stack
+# 0 ___chkstk_ms
+# 1 __pformat_int.isra.0
+# 2 __mingw_pformat
+# 3 __mingw_printf
+# 4 RodarTeste
+# 5 main
