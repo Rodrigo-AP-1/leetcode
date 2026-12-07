@@ -154,24 +154,23 @@ largestNumber
 ====================
 */
 
-/*
-	Retorna 1 se a deve vir antes de b (quando "ab" >= "ba").
-*/
 int vemAntes( int a, int b ) {
-	char ab[24];
-	char ba[24];
-
+	char ab[24], ba[24];
 	sprintf( ab, "%d%d", a, b );
 	sprintf( ba, "%d%d", b, a );
 	return strcmp( ab, ba ) >= 0;
 }
 
-void merge( int *nums, int comeco, int meio, int fim ) {
-	int tamanho = fim - comeco + 1;
-	int *temp = malloc( sizeof( int ) * tamanho );
-	int i = comeco;
-	int j = meio + 1;
-	int a = 0;
+void merge( int *nums, int comeco, int fim ) {
+	if ( comeco >= fim )
+		return;
+
+	int meio = ( comeco + fim ) / 2;
+	merge( nums, comeco, meio );
+	merge( nums, meio + 1, fim );
+
+	int temp[100];
+	int i = comeco, j = meio + 1, a = comeco;
 
 	while ( i <= meio && j <= fim ) {
 		if ( vemAntes( nums[i], nums[j] ) )
@@ -184,31 +183,19 @@ void merge( int *nums, int comeco, int meio, int fim ) {
 	while ( j <= fim )
 		temp[a++] = nums[j++];
 
-	for ( a = 0; a < tamanho; a++ )
-		nums[comeco + a] = temp[a];
-
-	free( temp );
-}
-
-void mergesort( int *nums, int comeco, int fim ) {
-	if ( comeco >= fim )
-		return;
-	int meio = ( comeco + fim ) / 2;
-	mergesort( nums, comeco, meio );
-	mergesort( nums, meio + 1, fim );
-	merge( nums, comeco, meio, fim );
+	for ( i = comeco; i <= fim; i++ )
+		nums[i] = temp[i];
 }
 
 char *largestNumber( int *nums, int numsSize ) {
-	mergesort( nums, 0, numsSize - 1 );
-
-	if ( nums[0] == 0 ) {
-		char *zero = malloc( 2 );
-		strcpy( zero, "0" );
-		return zero;
-	}
+	merge( nums, 0, numsSize - 1 );
 
 	char *res = malloc( numsSize * 11 + 1 );
+	if ( nums[0] == 0 ) {
+		strcpy( res, "0" );
+		return res;
+	}
+
 	res[0] = '\0';
 	for ( int i = 0; i < numsSize; i++ ) {
 		char pedaco[12];
